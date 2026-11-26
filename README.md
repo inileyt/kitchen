@@ -1,4 +1,5 @@
 # Hearth & Ladle Kitchen
+https://inileyt.github.io/kitchen/
 
 A one-page website for an open kitchen, built with plain HTML, CSS and JavaScript (no build step).
 
