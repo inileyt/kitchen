@@ -49,18 +49,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .logo svg{width:30px;height:30px}
 .logo span{font-family:var(--display);font-size:22px;line-height:1;text-transform:uppercase}
 .bar-right{display:flex;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:10px;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.01em;transition:background-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:10px;font-family:var(--display);font-size:21px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;transition:background-color .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
 .pill-gold{background:var(--gold);color:var(--bg)}
 .pill-gold:hover{background:var(--fg)}
-.pill-dark{background:var(--bg);color:var(--fg);border:1px dashed var(--line)}
+.pill-dark{background:var(--bg-2);color:var(--fg);border:1px dashed var(--line)}
 .pill-dark:hover{background:var(--fg);color:var(--bg)}
 .burger{display:grid;gap:5px;width:18px}
 .burger i{display:block;height:2px;background:currentColor;transition:transform .3s var(--ease)}
 .pill:hover .burger i:first-child{transform:translateX(3px)}
 .pill:hover .burger i:last-child{transform:translateX(-3px)}
-.chars{display:inline-flex;overflow:hidden;height:1em}
-.chars .char{display:inline-block;transition:transform .45s var(--ease-out);text-shadow:0 1em currentColor}
-.pill:hover .chars .char{transform:translateY(-1em)}
+.chars{display:inline-flex;overflow:hidden;height:1.2em;line-height:1.2em;align-items:flex-start}
+.chars .char{display:inline-block;transition:transform .45s var(--ease-out);text-shadow:0 1.2em currentColor}
+.pill:hover .chars .char{transform:translateY(-1.2em)}
 
 /* ---------- menu overlay ---------- */
 .menu{position:fixed;inset:0;z-index:9995;background:var(--fg);color:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:calc(env(safe-area-inset-top,0px) + 96px) var(--gxr) 24px var(--gx);clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-out);overflow:auto}
@@ -104,17 +104,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* ---------- about notes ---------- */
-.about{position:relative;padding-block:120px 60px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}
+.about{position:relative;padding-block:110px 120px;overflow:hidden}
+.about-head{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.about-head .eyebrow{color:var(--peach)}
+.about-head h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(56px,9.4vw,180px);line-height:.86;text-transform:uppercase}
+.about-head h2 em{font-style:normal;color:var(--gold)}
+.about-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(0,.8fr) 1fr;gap:clamp(20px,3vw,48px);align-items:center;margin:clamp(48px,6vw,90px) auto 0;max-width:1500px}
 .note{background:var(--fg);color:var(--bg);border-radius:10px;padding:16px;position:relative;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
 .note::after{content:"";position:absolute;inset:8px;border:1px dashed var(--line-dark);border-radius:6px;pointer-events:none}
-.note h2{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:clamp(30px,2.6vw,47px);line-height:1;text-transform:uppercase}
-.note-body{background:var(--bg);color:var(--fg);border-radius:6px;padding:22px 20px;font-size:clamp(17px,1.35vw,24px);font-weight:500;line-height:1.25;text-align:center}
-.note-1{grid-column:2 / span 5;rotate:-3deg;margin-top:40px}
-.note-2{grid-column:7 / span 5;rotate:2.5deg;margin-top:260px}
-.about-img{border-radius:10px;overflow:hidden;position:relative}
-.about-img img{width:100%;height:100%;object-fit:cover}
-.ai-1{grid-column:8 / span 3;grid-row:1;aspect-ratio:1;rotate:6deg;z-index:2;margin-top:-10px}
-.ai-2{grid-column:1 / span 3;grid-row:1;aspect-ratio:3/4;margin-top:420px;rotate:-4deg}
+.note h3{margin:0 0 12px;font-family:var(--display);font-weight:400;font-size:clamp(28px,2.4vw,44px);line-height:1;text-transform:uppercase}
+.note-body{background:var(--bg);color:var(--fg);border-radius:6px;padding:20px;font-size:clamp(16px,1.15vw,20px);font-weight:500;line-height:1.35;text-align:center}
+.note-1{rotate:-3deg}
+.note-2{rotate:2.5deg}
+.about-plate{position:relative;aspect-ratio:4/5}
+.about-plate .p1{position:absolute;inset:0 8% 10% 0;width:92%;height:90%;object-fit:cover;border-radius:10px;rotate:-2deg;box-shadow:0 40px 60px -30px rgba(0,0,0,.9)}
+.about-plate .p2{position:absolute;right:-6%;bottom:-4%;width:52%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--fg);box-shadow:0 30px 50px -20px rgba(0,0,0,.9)}
+.pr{position:absolute;z-index:3;pointer-events:none;will-change:transform}
+.pr img{width:100%;height:auto;filter:drop-shadow(0 28px 24px rgba(0,0,0,.65));animation:floaty 7s ease-in-out infinite}
+.pr span{position:absolute;left:50%;bottom:-6px;translate:-50% 100%;white-space:nowrap;background:var(--fg);color:var(--bg);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pr-tom{width:clamp(130px,15vw,290px);left:2%;top:70px;rotate:-8deg}
+.pr-chi{width:clamp(120px,14vw,270px);right:3%;top:110px;rotate:-24deg}
+.pr-chi img{animation-delay:-2s}
+.pr-avo{width:clamp(70px,7vw,140px);left:4%;bottom:80px;rotate:12deg}
+.pr-avo img{animation-delay:-3.5s}
+.pr-pep{width:clamp(110px,11vw,210px);right:4%;bottom:60px;rotate:8deg}
+.pr-pep img{animation-delay:-1s}
+.pr-str{width:clamp(56px,5vw,96px);left:34%;bottom:46px;rotate:-14deg}
+.pr-str img{animation-delay:-4.5s}
+.pr-man{width:clamp(54px,5vw,92px);right:33%;top:40px;rotate:10deg}
+.pr-man img{animation-delay:-5.5s}
+.pr-egg{width:clamp(80px,7vw,130px);left:27%;top:30px;rotate:-6deg}
+.pr-egg img{animation-delay:-2.8s}
 .word-line{display:inline;background-image:linear-gradient(var(--gold),var(--gold));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%}
 .in .word-line{animation:aboutTitleBorderIn .5s ease-out forwards}
 @keyframes aboutTitleBorderIn{to{background-size:100% 2px}}
@@ -233,6 +253,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- responsive ---------- */
 @media (max-width:1024px){
   .board-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr 1fr}
+  .about-plate{grid-column:1 / -1;grid-row:1;width:min(420px,70%);margin:0 auto}
+  .pr-egg,.pr-man{display:none}
   .tool-list{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap}
   .tool-btn{flex:1 1 140px}
   .tool-photo{min-height:360px}
@@ -247,10 +270,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .menu{grid-template-columns:1fr}
   .menu-side{border-left:0;padding-left:0;border-top:1px dashed var(--line-dark);padding-top:20px}
   .hero{margin-top:130px}
-  .about{display:flex;flex-direction:column;gap:28px;padding-block:80px 40px}
-  .about-img,.note{rotate:0deg!important;margin-top:0!important;width:100%}
-  .ai-1{width:60%!important;align-self:flex-end;rotate:5deg!important}
-  .ai-2{width:70%!important;aspect-ratio:4/3}
+  .about{padding-block:150px 110px}
+  .about-grid{grid-template-columns:1fr;gap:36px}
+  .about-plate{width:78%;margin:0 auto;order:-1}
+  .note-1,.note-2{rotate:0deg}
+  .pr-tom{top:16px;left:-4%}
+  .pr-chi{top:30px;right:-6%}
+  .pr-egg,.pr-man,.pr-str{display:none}
+  .about{padding-bottom:190px}
+  .pr{transform:none!important}
+  .pr-tom{width:120px}
+  .pr-chi{width:120px}
+  .pr-avo{width:70px;left:8%;bottom:50px}
+  .pr-pep{width:120px;right:6%;bottom:40px}
   .rail{height:auto!important}
   .rail-sticky{position:relative;height:auto;top:0;overflow:visible}
   .rail-track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:10px;-webkit-overflow-scrolling:touch}
@@ -338,17 +370,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     </div>
   </section>
 
-  <section class="about wrap" id="about" aria-label="About the kitchen">
-    <div class="about-img ai-2 rv"><img src="img/bread.jpg" alt="Seeded rye and country sourdough loaves dusted with flour" loading="lazy"></div>
-    <article class="note note-1 rv">
-      <h2><span class="word-line">How we cook</span></h2>
-      <div class="note-body">Every pizza goes into a 450 °C oven for ninety seconds. Ramen broth simmers overnight. Croissant dough is folded three times over two days before it ever sees butter-brown edges. Nothing on the menu is invented for novelty: these are the classics, made with care.</div>
-    </article>
-    <div class="about-img ai-1 rv"><img src="img/bowl.jpg" alt="Grain bowl with avocado, chickpeas, sweet potato and tomatoes" loading="lazy"></div>
-    <article class="note note-2 rv">
-      <h2><span class="word-line">What's in the pantry</span></h2>
-      <div class="note-body">San Marzano tomatoes, Parmigiano Reggiano aged 24 months, Maldon sea salt flakes, gochujang, Kewpie mayonnaise, Calrose rice, Tipo 00 flour and good European-style butter. Real ingredients you can buy yourself, used generously. If a dish needs it, we stock it. If it doesn't, it isn't on the shelf.</div>
-    </article>
+  <section class="about wrap" id="about" aria-labelledby="aboutTitle">
+    <div class="pr pr-tom" data-speed="0.18"><img src="img/produce/tomatoes.webp" alt="Tomatoes on the vine" loading="lazy"><span>Vine tomatoes</span></div>
+    <div class="pr pr-chi" data-speed="-0.14"><img src="img/produce/chili.webp" alt="Red chilli pepper" loading="lazy"><span>Red chilli</span></div>
+    <div class="pr pr-egg" data-speed="0.1"><img src="img/produce/eggs.webp" alt="Three brown eggs" loading="lazy"></div>
+    <div class="pr pr-man" data-speed="-0.2"><img src="img/produce/mandarin.webp" alt="Mandarin orange with leaf" loading="lazy"></div>
+    <div class="pr pr-avo" data-speed="-0.12"><img src="img/produce/avocado.webp" alt="Halved Hass avocado" loading="lazy"><span>Hass avocado</span></div>
+    <div class="pr pr-str" data-speed="0.22"><img src="img/produce/strawberry.webp" alt="Strawberry" loading="lazy"></div>
+    <div class="pr pr-pep" data-speed="0.16"><img src="img/produce/peppers.webp" alt="Orange, red, yellow and green bell peppers" loading="lazy"><span>Bell peppers</span></div>
+
+    <div class="about-head rv">
+      <span class="eyebrow">Market produce, delivered every morning</span>
+      <h2 id="aboutTitle">Real food,<br><em>cooked right</em></h2>
+    </div>
+    <div class="about-grid">
+      <article class="note note-1 rv">
+        <h3><span class="word-line">How we cook</span></h3>
+        <div class="note-body">Every pizza goes into a 450 °C oven for ninety seconds. Ramen broth simmers overnight. Croissant dough is folded three times over two days. Nothing on the menu is invented for novelty: these are the classics, made with care.</div>
+      </article>
+      <div class="about-plate rv">
+        <img class="p1" src="img/bread.jpg" alt="Seeded rye and country sourdough loaves dusted with flour" loading="lazy">
+        <img class="p2" src="img/bowl.jpg" alt="Grain bowl with avocado, chickpeas, sweet potato and tomatoes" loading="lazy">
+      </div>
+      <article class="note note-2 rv">
+        <h3><span class="word-line">What's in the pantry</span></h3>
+        <div class="note-body">San Marzano tomatoes, Parmigiano Reggiano aged 24 months, Maldon sea salt flakes, gochujang, Kewpie mayonnaise, Calrose rice and Tipo 00 flour. Real ingredients you can buy yourself, used generously.</div>
+      </article>
+    </div>
   </section>
 
   <section class="rail" id="dishes" aria-label="Signature dishes">
@@ -510,6 +558,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   // pinned horizontal rail
   var rail = document.querySelector('.rail'), track = document.getElementById('railTrack'), bar = document.getElementById('railBar'), sticky = document.querySelector('.rail-sticky');
   var bandImg = document.getElementById('bandImg'), band = document.querySelector('.band-inner');
+  var prs = document.querySelectorAll('.pr[data-speed]');
   function sizeRail(){
     if (window.innerWidth <= 768){ rail.style.height=''; return; }
     var dist = track.scrollWidth - sticky.clientWidth + 40;
@@ -524,6 +573,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       bar.style.width = (p*100) + '%';
     }
     if (!reduce){
+      if (window.innerWidth > 768) prs.forEach(function(el){ var r = el.parentNode.getBoundingClientRect(); var c = r.top + r.height/2 - window.innerHeight/2; el.style.transform = 'translate3d(0,' + (c * +el.dataset.speed) + 'px,0)'; });
       var b = band.getBoundingClientRect(), vh = window.innerHeight;
       if (b.bottom > 0 && b.top < vh){ var q = (b.top + b.height/2 - vh/2) / vh; bandImg.style.transform = 'translate3d(0,' + (q * -8) + '%,0)'; }
     }

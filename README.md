@@ -24,4 +24,5 @@ Motion turns off when the visitor's system asks for reduced motion.
 
 - "Hearth & Ladle", prices and hours are placeholders. Replace them with your own.
 - The newsletter form validates the email but does not send it anywhere yet.
+- Cut-out produce in `img/produce/` was made by removing the backgrounds from Unsplash photos.
 - Food photos in `img/` come from [Unsplash](https://unsplash.com) under the Unsplash License.
