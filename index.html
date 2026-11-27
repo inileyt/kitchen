@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .f2{width:clamp(100px,12vw,230px);aspect-ratio:1;right:5%;top:-14%;rotate:7deg;animation-delay:-2s;border-radius:50%}
 .floaty{z-index:3}
 .loaf{position:absolute;z-index:1;left:50%;bottom:calc(-1 * clamp(80px,11.5vw,215px));width:clamp(170px,21vw,400px);translate:-50% 0}
-.loaf img{width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(241,87,38,.25))}
+.loaf img{width:100%;height:auto;animation:floaty 6s ease-in-out infinite;animation-delay:-4s;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(241,87,38,.25))}
 .steam{position:absolute;z-index:0;left:0;right:0;top:-35%;bottom:0;width:100%;height:135%;pointer-events:none}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 .hero-foot{display:flex;justify-content:space-between;align-items:end;gap:24px;width:100%;margin-top:56px;flex-wrap:wrap}
@@ -558,7 +558,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     size(); window.addEventListener('resize', size);
     new IntersectionObserver(function(e){ visible = e[0].isIntersecting; if (visible) requestAnimationFrame(tick); }).observe(cv);
     function spawn(){
-      var c = cv.getBoundingClientRect(), l = loaf.getBoundingClientRect();
+      var c = cv.getBoundingClientRect(), l = loaf.firstElementChild.getBoundingClientRect();
       var x = (l.left - c.left + l.width * (0.25 + Math.random() * 0.5)) * dpr;
       var y = (l.top - c.top + l.height * 0.22) * dpr;
       parts.push({x:x, y:y, vx:(Math.random() - .5) * .35 * dpr, vy:-(0.55 + Math.random() * .7) * dpr, r:(10 + Math.random() * 14) * dpr * (l.width / 300), grow:(0.25 + Math.random() * .3) * dpr, life:0, max:220 + Math.random() * 160, ph:Math.random() * 6.28});
