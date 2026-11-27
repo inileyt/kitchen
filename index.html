@@ -81,7 +81,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* ---------- hero ---------- */
 .hero{margin-top:160px;display:flex;flex-direction:column;align-items:center;position:relative;padding-bottom:40px}
 .hero-tag{background:var(--fg);color:var(--bg);border-radius:10px;padding:6px 20px;font-family:var(--display);font-size:clamp(20px,2.8vw,52px);text-transform:uppercase;line-height:1.1;text-align:center;opacity:0;animation:rise .8s var(--ease-out) .1s forwards}
-.hero-word{position:relative;display:flex;justify-content:center;width:100%;margin-top:8px}
+.hero-word{position:relative;display:flex;justify-content:center;width:100%;margin-top:8px;margin-bottom:clamp(70px,10vw,190px)}
+.hero-word h1{position:relative;z-index:2}
 .hero-word h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(72px,19vw,360px);line-height:.82;text-transform:uppercase;display:flex;letter-spacing:-.01em}
 .hero-word h1 span{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);animation:char-in .9s var(--ease-out) forwards}
 @keyframes char-in{to{opacity:1;transform:none}}
@@ -91,7 +92,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .f1{width:clamp(110px,15vw,280px);aspect-ratio:3/4;left:3%;top:-6%;rotate:-8deg}
 .hero-foot{position:relative;z-index:2}
 .f2{width:clamp(100px,12vw,230px);aspect-ratio:1;right:5%;top:-14%;rotate:7deg;animation-delay:-2s;border-radius:50%}
-.f3{width:clamp(90px,10vw,190px);aspect-ratio:1;right:16%;bottom:-30%;rotate:-5deg;animation-delay:-4s}
+.floaty{z-index:3}
+.loaf{position:absolute;z-index:1;left:50%;bottom:calc(-1 * clamp(80px,11.5vw,215px));width:clamp(170px,21vw,400px);translate:-50% 0}
+.loaf img{width:100%;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(241,87,38,.25))}
+.steam{position:absolute;z-index:0;left:0;right:0;top:-35%;bottom:0;width:100%;height:135%;pointer-events:none}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 .hero-foot{display:flex;justify-content:space-between;align-items:end;gap:24px;width:100%;margin-top:56px;flex-wrap:wrap}
 .hero-foot p{margin:0;max-width:36ch;font-size:clamp(17px,1.4vw,22px);font-weight:500;line-height:1.35}
@@ -272,7 +276,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .hero-word{flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 10px}
   .hero-word h1{flex-basis:100%;justify-content:center;font-size:23vw}
   .floaty{position:relative;inset:auto;width:28vw!important;order:2;margin-top:18px}
-  .f1{rotate:-6deg}.f2{rotate:5deg}.f3{display:block!important;rotate:-3deg}
+  .hero-word{margin-bottom:0}
+  .f1{rotate:-6deg;order:2}.f2{rotate:5deg;order:4}
+  .loaf{position:relative;left:auto;bottom:auto;translate:none;width:30vw;order:3;margin-top:18px}
   .about{padding-block:150px 110px}
   .about-grid{grid-template-columns:1fr;gap:36px}
   .about-plate{width:78%;margin:0 auto;order:-1}
@@ -303,7 +309,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (max-width:480px){
   .logo span{font-size:18px}
   .pill{padding:0 14px;font-size:18px}
-  .f3{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -360,7 +365,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       <h1 id="heroTitle" aria-label="Kitchen" data-chars>Kitchen</h1>
       <div class="floaty f1" aria-hidden="true"><img src="img/pizza.jpg" alt=""></div>
       <div class="floaty f2" aria-hidden="true"><img src="img/ramen.jpg" alt=""></div>
-      <div class="floaty f3" aria-hidden="true"><img src="img/croissant.jpg" alt=""></div>
+      <canvas class="steam" id="steam" aria-hidden="true"></canvas>
+      <div class="loaf" id="loaf"><img src="img/produce/loaf.webp" alt="Sourdough loaf fresh from the oven, steaming"></div>
     </div>
     <div class="hero-foot">
       <p>Neapolitan pizza, shrimp ramen, butter croissants and steak frites, cooked to order in one open kitchen.</p>
@@ -542,6 +548,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   // hero chars
   var h = document.querySelector('[data-chars]'); var w = h.textContent; h.textContent='';
   w.split('').forEach(function(c,i){ var s=document.createElement('span'); s.setAttribute('aria-hidden','true'); s.textContent=c; s.style.animationDelay=(0.25+i*0.07)+'s'; h.appendChild(s); });
+
+  // steam rising from the fresh loaf, behind the KITCHEN word
+  (function(){
+    var cv = document.getElementById('steam'), loaf = document.getElementById('loaf');
+    if (!cv || reduce) return;
+    var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], visible = true, last = 0;
+    function size(){ var r = cv.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; }
+    size(); window.addEventListener('resize', size);
+    new IntersectionObserver(function(e){ visible = e[0].isIntersecting; if (visible) requestAnimationFrame(tick); }).observe(cv);
+    function spawn(){
+      var c = cv.getBoundingClientRect(), l = loaf.getBoundingClientRect();
+      var x = (l.left - c.left + l.width * (0.25 + Math.random() * 0.5)) * dpr;
+      var y = (l.top - c.top + l.height * 0.22) * dpr;
+      parts.push({x:x, y:y, vx:(Math.random() - .5) * .35 * dpr, vy:-(0.55 + Math.random() * .7) * dpr, r:(10 + Math.random() * 14) * dpr * (l.width / 300), grow:(0.25 + Math.random() * .3) * dpr, life:0, max:220 + Math.random() * 160, ph:Math.random() * 6.28});
+    }
+    function tick(t){
+      if (!visible) return;
+      if (t - last > 70){ spawn(); if (Math.random() < .5) spawn(); last = t; }
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = parts.length - 1; i >= 0; i--){
+        var p = parts[i]; p.life++;
+        if (p.life > p.max || p.y + p.r < 0){ parts.splice(i, 1); continue; }
+        p.x += p.vx + Math.sin(p.life / 38 + p.ph) * .45 * dpr; p.y += p.vy; p.r += p.grow;
+        var k = p.life / p.max, a = (k < .15 ? k / .15 : 1 - (k - .15) / .85) * .18 * Math.max(0, Math.min(1, (p.y - p.r * .3) / (cv.height * .45)));
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, 'rgba(245,228,199,' + a + ')'); g.addColorStop(1, 'rgba(245,228,199,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
 
   // menu overlay
   var menu = document.getElementById('menu'), openB = document.getElementById('menuOpen'), closeB = document.getElementById('menuClose');
