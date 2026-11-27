@@ -121,7 +121,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .about-plate .p2{position:absolute;right:-6%;bottom:-4%;width:52%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--fg);box-shadow:0 30px 50px -20px rgba(0,0,0,.9)}
 .pr{position:absolute;z-index:3;pointer-events:none;will-change:transform}
 .pr img{width:100%;height:auto;filter:drop-shadow(0 28px 24px rgba(0,0,0,.65));animation:floaty 7s ease-in-out infinite}
-.pr span{position:absolute;left:50%;bottom:-6px;translate:-50% 100%;white-space:nowrap;background:var(--fg);color:var(--bg);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .pr-tom{width:clamp(130px,15vw,290px);left:2%;top:70px;rotate:-8deg}
 .pr-chi{width:clamp(120px,14vw,270px);right:3%;top:110px;rotate:-24deg}
 .pr-chi img{animation-delay:-2s}
@@ -270,6 +269,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .menu{grid-template-columns:1fr}
   .menu-side{border-left:0;padding-left:0;border-top:1px dashed var(--line-dark);padding-top:20px}
   .hero{margin-top:130px}
+  .hero-word{flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 10px}
+  .hero-word h1{flex-basis:100%;justify-content:center;font-size:23vw}
+  .floaty{position:relative;inset:auto;width:28vw!important;order:2;margin-top:18px}
+  .f1{rotate:-6deg}.f2{rotate:5deg}.f3{display:block!important;rotate:-3deg}
   .about{padding-block:150px 110px}
   .about-grid{grid-template-columns:1fr;gap:36px}
   .about-plate{width:78%;margin:0 auto;order:-1}
@@ -371,13 +374,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   </section>
 
   <section class="about wrap" id="about" aria-labelledby="aboutTitle">
-    <div class="pr pr-tom" data-speed="0.18"><img src="img/produce/tomatoes.webp" alt="Tomatoes on the vine" loading="lazy"><span>Vine tomatoes</span></div>
-    <div class="pr pr-chi" data-speed="-0.14"><img src="img/produce/chili.webp" alt="Red chilli pepper" loading="lazy"><span>Red chilli</span></div>
+    <div class="pr pr-tom" data-speed="0.18"><img src="img/produce/tomatoes.webp" alt="Tomatoes on the vine" loading="lazy"></div>
+    <div class="pr pr-chi" data-speed="-0.14"><img src="img/produce/chili.webp" alt="Red chilli pepper" loading="lazy"></div>
     <div class="pr pr-egg" data-speed="0.1"><img src="img/produce/eggs.webp" alt="Three brown eggs" loading="lazy"></div>
     <div class="pr pr-man" data-speed="-0.2"><img src="img/produce/mandarin.webp" alt="Mandarin orange with leaf" loading="lazy"></div>
-    <div class="pr pr-avo" data-speed="-0.12"><img src="img/produce/avocado.webp" alt="Halved Hass avocado" loading="lazy"><span>Hass avocado</span></div>
+    <div class="pr pr-avo" data-speed="-0.12"><img src="img/produce/avocado.webp" alt="Halved Hass avocado" loading="lazy"></div>
     <div class="pr pr-str" data-speed="0.22"><img src="img/produce/strawberry.webp" alt="Strawberry" loading="lazy"></div>
-    <div class="pr pr-pep" data-speed="0.16"><img src="img/produce/peppers.webp" alt="Orange, red, yellow and green bell peppers" loading="lazy"><span>Bell peppers</span></div>
+    <div class="pr pr-pep" data-speed="0.16"><img src="img/produce/peppers.webp" alt="Orange, red, yellow and green bell peppers" loading="lazy"></div>
 
     <div class="about-head rv">
       <span class="eyebrow">Market produce, delivered every morning</span>
